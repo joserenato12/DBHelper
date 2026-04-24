@@ -72,7 +72,9 @@
     <Compile Include="Interfaces\IDbHelperAdapter.cs" />
     <Compile Include="Interfaces\IDbHelperParameter.cs" />
     <Compile Include="Interfaces\IDbHelperParameters.cs" />
+    <Compile Include="Models\ParameterInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Util\OleDbTypeMapper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

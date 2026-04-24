@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DbHelper.Interfaces;
 using System;
 using DbHelper.Helpers;
+using DbHelper.Models;
 
 public class PostgresHelper : IDbHelper
 {
@@ -11,7 +12,7 @@ public class PostgresHelper : IDbHelper
     private NpgsqlTransaction _transaction;
     private NpgsqlCommand _command;
 
-    private List<object> _parameters = new List<object>();
+    private List<ParameterInfo> _parameters = new List<ParameterInfo>();
 
     public IDbHelperParameters Parameters { get; private set; }
 
@@ -157,9 +158,16 @@ public class PostgresHelper : IDbHelper
 
         for (int i = 0; i < _parameters.Count; i++)
         {
-            var param = _command.CreateParameter();
+            var info = _parameters[i];
+
+            var param = new NpgsqlParameter();
             param.ParameterName = "@p" + (i + 1);
-            param.Value = _parameters[i] == null ? DBNull.Value : _parameters[i];
+            param.Value = info.Value ?? DBNull.Value;
+
+            if (info.NpgsqlDbType.HasValue)
+            {
+                param.NpgsqlDbType = info.NpgsqlDbType.Value;
+            }
 
             _command.Parameters.Add(param);
         }

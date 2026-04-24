@@ -1,4 +1,5 @@
 ﻿using DbHelper.Interfaces;
+using DbHelper.Models;
 using System;
 using System.Collections.Generic;
 
@@ -6,10 +7,10 @@ namespace DbHelper.Helpers
 {
     public class PostgresHelperParameter : IDbHelperParameter
     {
-        private List<object> _parameters;
+        private List<ParameterInfo> _parameters;
         private int _index;
 
-        public PostgresHelperParameter(List<object> parameters, int index)
+        public PostgresHelperParameter(List<ParameterInfo> parameters, int index)
         {
             _parameters = parameters;
             _index = index;
@@ -19,11 +20,11 @@ namespace DbHelper.Helpers
         {
             get
             {
-                return _parameters[_index];
+                return _parameters[_index].Value;
             }
             set
             {
-                _parameters[_index] = value ?? DBNull.Value;
+                _parameters[_index].Value = value ?? DBNull.Value;
             }
         }
     }
